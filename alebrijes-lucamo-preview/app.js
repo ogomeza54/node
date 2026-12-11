@@ -5,6 +5,8 @@ const MXN = new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN",
 
 // Precios y medidas son de ejemplo. stock: 0 = vendida (se ofrece encargar una similar).
 const PRODUCTS = [
+  { id: "venado",               name: "Venado del Bosque",         cat: "Fauna",       price: 12500, size: "Por confirmar", stock: 1, imgs: ["venado-2","venado-1","venado-3"], desc: "Venado con cornamenta tallada y pintada con hojas, habitada por pequeñas catarinas, escarabajos, un pájaro y un caracol. Grecas en turquesa, morado y oro." },
+  { id: "rana",                 name: "Rana de Grecas",            cat: "Fauna",       price:  8400, size: "Por confirmar", stock: 1, imgs: ["rana-1","rana-2","rana-3"], desc: "Rana en verdes con una greca escalonada en oro a lo largo del lomo y la flor de la vida pintada en las patas." },
   { id: "toro-plata-oro",       name: "Toro de Plata y Oro",       cat: "Toros",       price: 18500, size: "Por confirmar", stock: 1, desc: "Toro en embestida cubierto de espirales y grecas en plata, oro y gris carbón. Una de las piezas más elaboradas del taller." },
   { id: "jaguares-duales",      name: "Jaguares: Día y Noche",     cat: "Felinos",     price: 14500, size: "Por confirmar", stock: 1, desc: "Par de jaguares frente a frente, uno en blanco y negro y otro en ocre y oro. Se venden juntos.", pair: true },
   { id: "ballena",              name: "Ballena y Ballenato",       cat: "Mar",         price: 10900, size: "Por confirmar", stock: 1, desc: "Ballena jorobada nadando con su cría, en azules, turquesa y naranja, montada sobre base metálica." },
@@ -23,7 +25,9 @@ const PRODUCTS = [
 // ====================================================================
 
 const $ = s => document.querySelector(s);
-const img = id => `img/${id}.webp`;
+const pic = name => `img/${name}.webp`;
+const photos = p => p.imgs || [p.id];
+const img = id => pic(photos(find(id))[0]);
 const find = id => PRODUCTS.find(p => p.id === id);
 const wa = text => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
 
@@ -43,8 +47,8 @@ function renderGrid() {
   const list = PRODUCTS.filter(p => filter === "Todas" || p.cat === filter);
   $("#grid").innerHTML = list.map(p => `
     <article class="card" data-id="${p.id}" tabindex="0" aria-label="${p.name}">
-      <div class="ph"><img src="${img(p.id)}" alt="${p.name}, alebrije de Lucamo" loading="lazy">
-        ${p.stock === 0 ? `<span class="tag sold">Vendida</span>` : `<span class="tag">${p.pair ? "Par · pieza única" : "Pieza única"}</span>`}</div>
+      <div class="ph"><img src="${img(p.id)}" alt="${p.name}, alebrije de Lucamo" loading="lazy">${p.imgs ? `<img class="alt" src="${pic(p.imgs[1])}" alt="" loading="lazy">` : ""}
+        ${p.stock === 0 ? `<span class="tag sold">Vendida</span>` : `<span class="tag">${p.pair ? "Par · pieza única" : "Pieza única"}${p.imgs ? ` · ${p.imgs.length} vistas` : ""}</span>`}</div>
       <div class="info"><div><h3>${p.name}</h3><span class="cat">${p.cat}</span></div>
         <span class="price">${p.stock === 0 ? "Por encargo" : MXN.format(p.price)}</span></div>
       <button class="add" data-add="${p.id}">${p.stock === 0 ? "Encargar una similar" : inCart(p.id) ? "En tu selección ✓" : "Agregar a la selección"}</button>
@@ -80,7 +84,8 @@ function openProduct(id) {
   current = id;
   const p = find(id), sold = p.stock === 0;
   $("#modalBody").innerHTML = `
-    <div class="ph"><img src="${img(p.id)}" alt="${p.name}"></div>
+    <div class="ph"><img id="mainPic" src="${img(p.id)}" alt="${p.name}">
+      ${p.imgs ? `<div class="thumbs">${p.imgs.map((n, i) => `<button data-pic="${n}" aria-current="${i === 0}" aria-label="Vista ${i + 1}"><img src="${pic(n)}" alt=""></button>`).join("")}</div>` : ""}</div>
     <div class="detail">
       <p class="kicker">${p.cat}</p>
       <h3>${p.name}</h3>
@@ -102,6 +107,11 @@ function openProduct(id) {
 }
 modal.addEventListener("click", e => {
   if (e.target === modal || e.target.closest("[data-close]")) modal.close();
+  const t = e.target.closest("[data-pic]");
+  if (t) {
+    $("#mainPic").src = pic(t.dataset.pic);
+    modal.querySelectorAll("[data-pic]").forEach(b => b.setAttribute("aria-current", String(b === t)));
+  }
   if (e.target.id === "modalAdd") {
     const id = current;
     modal.close();
