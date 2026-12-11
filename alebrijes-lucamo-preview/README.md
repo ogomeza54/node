@@ -10,7 +10,7 @@ vercel --prod   # producción
 
 ## Qué reemplazar con datos reales del cliente
 - `app.js` → `PRODUCTS` (nombres, precios, medidas, piezas) y `WHATSAPP` (número con lada, sin +).
-- Imágenes: hoy cada pieza usa una ilustración generada por CSS/SVG. Poner fotos en `/img` y llenar el campo `img` del producto.
+- Imágenes: `/img/<id>.webp` (fotos del Instagram del cliente, recortadas para quitar los elementos de la interfaz de Instagram). Para agregar una pieza, poner su foto con el mismo `id` que en `PRODUCTS`.
 - Textos de "Nuestra historia" y datos de contacto en `index.html`.
 
 El carrito se guarda en `localStorage` y el checkout arma el pedido y lo envía por WhatsApp.

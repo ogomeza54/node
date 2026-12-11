@@ -3,123 +3,139 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Alebrijes Oaxaca Lucamo · Arte tallado a mano</title>
-<meta name="claude:search" content="Vista previa de tienda en línea para un taller de alebrijes oaxaqueños. Muestra una colección de figuras ilustradas con filtros, ficha de producto, carrito y pedido por WhatsApp. Estilo colorido tipo artesanía mexicana.">
-<meta name="description" content="Alebrijes oaxaqueños tallados en copal y pintados a mano. Piezas únicas con envío a todo México.">
+<title>Alebrijes Lucamo · Arte tallado en Oaxaca</title>
+<meta name="claude:search" content="Vista previa de tienda en línea para un taller de alebrijes de Oaxaca. Galería oscura con fotos de piezas talladas en copal, filtros por categoría, ficha de cada pieza, carrito y pedido por WhatsApp. Estilo de galería de arte en negro, plata y oro.">
+<meta name="description" content="Alebrijes de autor tallados en copal y pintados a mano en Oaxaca. Piezas únicas, encargos y envío a todo México.">
+<meta property="og:title" content="Alebrijes Lucamo">
+<meta property="og:image" content="img/toro-plata-oro.webp">
+<link rel="icon" href="img/mask-dark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="preview-bar">Vista previa para cliente · contenido y precios de ejemplo</div>
+<div class="preview-bar">Vista previa para cliente · precios, medidas y textos de ejemplo</div>
 
 <header class="nav">
-  <a href="#" class="logo"><span class="logo-mark">✺</span> Lucamo<small>Alebrijes de Oaxaca</small></a>
+  <a href="#" class="brand" aria-label="Lucamo, inicio">
+    <img src="img/mask-light.png" alt="" width="34" height="36">
+    <span>LUCAMO</span>
+  </a>
   <nav class="links">
-    <a href="#tienda">Tienda</a>
-    <a href="#historia">Historia</a>
-    <a href="#proceso">Proceso</a>
-    <a href="#contacto">Contacto</a>
+    <a href="#coleccion">Colección</a>
+    <a href="#destacada">Pieza destacada</a>
+    <a href="#oficio">El oficio</a>
+    <a href="#encargos">Encargos</a>
   </nav>
   <button class="cart-btn" id="openCart" aria-label="Abrir carrito">
-    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
     <span id="cartCount">0</span>
   </button>
 </header>
 
 <section class="hero">
   <div class="hero-text">
-    <p class="eyebrow">San Martín Tilcajete · Oaxaca</p>
-    <h1>Criaturas fantásticas,<br><em>talladas a mano.</em></h1>
-    <p class="lead">Cada alebrije nace de una rama de copal, se talla con machete y navaja, y se pinta punto por punto con pigmentos de colores vivos. No hay dos iguales.</p>
+    <p class="kicker">Alebrijes de autor · Oaxaca, México</p>
+    <h1>Madera de copal convertida en <em>leyenda</em>.</h1>
+    <p class="lead">Cada pieza de Lucamo se talla a mano y se pinta línea por línea durante semanas. Toros, jaguares y nahuales alados que no se repiten.</p>
     <div class="hero-cta">
-      <a href="#tienda" class="btn primary">Ver colección</a>
-      <a href="#historia" class="btn ghost">Conoce al taller</a>
+      <a href="#coleccion" class="btn gold">Ver la colección</a>
+      <a href="#encargos" class="btn line">Encargar una pieza</a>
     </div>
-    <ul class="badges">
-      <li>✦ Piezas únicas</li><li>✦ Envío a todo México</li><li>✦ Pedidos personalizados</li>
-    </ul>
+    <dl class="facts">
+      <div><dt>100%</dt><dd>tallado y pintado a mano</dd></div>
+      <div><dt>1 de 1</dt><dd>cada pieza es única</dd></div>
+      <div><dt>MX</dt><dd>envío asegurado a todo el país</dd></div>
+    </dl>
   </div>
-  <div class="hero-art" id="heroArt" aria-hidden="true"></div>
+  <figure class="hero-img">
+    <img src="img/toro-plata-oro.webp" alt="Toro alebrije pintado en negro, plata y oro con grecas" width="1000" height="896">
+    <figcaption>Toro de Plata y Oro</figcaption>
+  </figure>
 </section>
 
-<section class="strip">
-  <span>Copal tallado</span><span>✺</span><span>Pintado a mano</span><span>✺</span><span>Tradición zapoteca</span><span>✺</span><span>Arte que viaja</span><span>✺</span><span>Copal tallado</span><span>✺</span><span>Pintado a mano</span>
-</section>
+<div class="ticker" aria-hidden="true"><div>
+  <span>Tallado en copal</span><i>◆</i><span>Pintado a mano</span><i>◆</i><span>Grecas zapotecas</span><i>◆</i><span>Piezas únicas</span><i>◆</i><span>Encargos personalizados</span><i>◆</i>
+  <span>Tallado en copal</span><i>◆</i><span>Pintado a mano</span><i>◆</i><span>Grecas zapotecas</span><i>◆</i><span>Piezas únicas</span><i>◆</i><span>Encargos personalizados</span><i>◆</i>
+</div></div>
 
-<section id="tienda" class="shop">
-  <div class="section-head">
-    <h2>La colección</h2>
-    <div class="filters" id="filters"></div>
+<section id="coleccion" class="band">
+  <div class="head">
+    <div>
+      <p class="kicker">Colección</p>
+      <h2>Piezas disponibles</h2>
+    </div>
+    <div class="filters" id="filters" role="tablist" aria-label="Filtrar por categoría"></div>
   </div>
   <div class="grid" id="grid"></div>
 </section>
 
-<section id="historia" class="story">
-  <div class="story-art" id="storyArt" aria-hidden="true"></div>
-  <div>
-    <p class="eyebrow">Nuestra historia</p>
-    <h2>Un taller familiar en el corazón de Oaxaca</h2>
-    <p>En Lucamo trabajamos en familia: unos tallan, otros lijan, otros pintan. Aprendimos el oficio de nuestros padres y lo seguimos haciendo igual: con paciencia, madera de copal y mucho color.</p>
-    <p>Cada pieza representa un animal tona o nahual — el espíritu protector que, según la tradición zapoteca, acompaña a cada persona según el día de su nacimiento.</p>
-    <p class="note">* Texto de ejemplo — reemplazar con la historia real del taller.</p>
+<section id="destacada" class="feature">
+  <img src="img/jaguares-duales.webp" alt="Dos jaguares alebrije frente a frente, uno blanco y negro y otro ocre" loading="lazy">
+  <div class="feature-text">
+    <p class="kicker">Pieza destacada</p>
+    <h2>Jaguares: Día y Noche</h2>
+    <p>Dos jaguares frente a frente: uno en blanco y negro, como la noche; otro en ocre y oro, como el sol. En la tradición zapoteca el jaguar es guardián entre dos mundos, y aquí aparece en sus dos caras.</p>
+    <p>Se venden juntos. Incluyen certificado de autenticidad firmado por el taller.</p>
+    <button class="btn gold" data-open="jaguares-duales">Ver detalles</button>
   </div>
 </section>
 
-<section id="proceso" class="process">
-  <h2>Del árbol a tu casa</h2>
+<section id="oficio" class="band oficio">
+  <p class="kicker">El oficio</p>
+  <h2>De la rama a la pieza de colección</h2>
   <ol>
-    <li><b>01</b><h3>Copal</h3><p>Se elige la rama y se talla en verde, cuando la madera aún es suave.</p></li>
-    <li><b>02</b><h3>Secado</h3><p>La pieza reposa semanas para que la madera seque sin fracturarse.</p></li>
-    <li><b>03</b><h3>Pintura</h3><p>Base de color y luego cientos de puntos, líneas y grecas hechas a pincel.</p></li>
-    <li><b>04</b><h3>Envío</h3><p>Empacamos con cuidado y enviamos a todo México con guía de rastreo.</p></li>
+    <li><span>I</span><h3>Talla</h3><p>La rama de copal se talla en verde con machete, formón y navaja, hasta encontrar al animal.</p></li>
+    <li><span>II</span><h3>Secado</h3><p>La pieza reposa durante semanas y se cura para que la madera no se fracture con el tiempo.</p></li>
+    <li><span>III</span><h3>Pintura</h3><p>Base de color y después miles de líneas, grecas y puntos con pincel fino. Puede tomar más de un mes.</p></li>
+    <li><span>IV</span><h3>Entrega</h3><p>Empaque reforzado, envío asegurado con guía de rastreo y certificado de autenticidad.</p></li>
   </ol>
 </section>
 
-<section class="custom">
+<section id="encargos" class="encargo">
+  <img src="img/mask-light.png" alt="" width="96" height="102">
   <div>
-    <h2>¿Quieres tu propio alebrije?</h2>
-    <p>Hacemos piezas por encargo: tu tona, tu mascota o la criatura que imagines.</p>
+    <h2>Tu nahual, tallado para ti</h2>
+    <p>Hacemos piezas por encargo: el animal que te representa, los colores de tu casa o una versión de cualquier pieza de la colección. Cuéntanos tu idea y te enviamos boceto y cotización.</p>
   </div>
-  <a class="btn primary" id="customBtn" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
+  <a class="btn gold" id="customBtn" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
 </section>
 
-<footer id="contacto" class="footer">
-  <div>
-    <a href="#" class="logo"><span class="logo-mark">✺</span> Lucamo</a>
-    <p>Alebrijes de Oaxaca hechos a mano.</p>
+<footer class="footer">
+  <div class="f-brand">
+    <img src="img/mask-light.png" alt="" width="44" height="47">
+    <div><b>LUCAMO</b><small>Alebrijes de Oaxaca</small></div>
   </div>
   <div>
-    <h4>Contacto</h4>
-    <p><a href="https://www.instagram.com/alebrijes_oaaxaca_lucamo" target="_blank" rel="noopener">@alebrijes_oaaxaca_lucamo</a></p>
-    <p><a id="waLink" target="_blank" rel="noopener">WhatsApp</a></p>
+    <h4>Síguenos</h4>
+    <a href="https://www.instagram.com/alebrijes_oaaxaca_lucamo" target="_blank" rel="noopener">Instagram · @alebrijes_oaaxaca_lucamo</a>
+    <a href="https://www.facebook.com/alebrijeslucamo" target="_blank" rel="noopener">Facebook · Alebrijes Lucamo</a>
   </div>
   <div>
-    <h4>Compra segura</h4>
-    <p>Pago por transferencia o link de pago. Envío nacional 3–7 días hábiles.</p>
+    <h4>Compras</h4>
+    <a id="waLink" target="_blank" rel="noopener">WhatsApp</a>
+    <p>Pago por transferencia o link de pago. Envío asegurado a todo México.</p>
   </div>
-  <p class="copy">© <span id="year"></span> Alebrijes Oaxaca Lucamo · Preview</p>
+  <p class="copy">© <span id="year"></span> Alebrijes Lucamo · Vista previa</p>
 </footer>
 
-<!-- Modal de producto -->
-<dialog id="productModal" class="modal">
+<dialog id="productModal" class="modal" aria-label="Detalle de la pieza">
   <button class="close" data-close aria-label="Cerrar">×</button>
   <div class="modal-body" id="modalBody"></div>
 </dialog>
 
-<!-- Carrito -->
-<aside class="drawer" id="drawer" aria-hidden="true">
-  <div class="drawer-head"><h3>Tu carrito</h3><button class="close" id="closeCart" aria-label="Cerrar">×</button></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Carrito">
+  <div class="drawer-head"><h3>Tu selección</h3><button class="close" id="closeCart" aria-label="Cerrar">×</button></div>
   <div class="drawer-items" id="cartItems"></div>
   <div class="drawer-foot">
     <div class="total"><span>Subtotal</span><b id="cartTotal">$0</b></div>
-    <p class="small">El envío se cotiza según tu código postal.</p>
-    <button class="btn primary full" id="checkout">Finalizar pedido por WhatsApp</button>
+    <p class="small">El envío asegurado se cotiza según tu código postal.</p>
+    <button class="btn gold full" id="checkout">Finalizar pedido por WhatsApp</button>
   </div>
 </aside>
 <div class="overlay" id="overlay"></div>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status"></div>
 
 <script src="app.js"></script>
 </body>
