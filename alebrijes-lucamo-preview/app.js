@@ -135,7 +135,7 @@ function renderCart() {
   $("#checkout").disabled = !lines.length;
   $("#cartItems").innerHTML = lines.length ? lines.map(([id, q]) => {
     const p = find(id);
-    return `<div class="line"><img src="${img(id)}" alt="">
+    return `<div class="cline"><img src="${img(id)}" alt="">
       <div><b>${p.name}</b><small>${p.cat}${q > 1 ? ` · ${q} piezas` : ""}</small><small>${MXN.format(p.price * q)}</small></div>
       <button class="rm" data-rm="${id}">Quitar</button></div>`;
   }).join("") : `<p class="empty">Aún no has elegido ninguna pieza.</p>`;

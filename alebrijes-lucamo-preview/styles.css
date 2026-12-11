@@ -34,7 +34,7 @@ h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:.8rem}
 .cart-btn.bump{animation:bump .4s}
 @keyframes bump{50%{transform:scale(1.12)}}
 
-.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 1.6rem;border-radius:999px;font:500 .95rem Jost,sans-serif;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:background .2s,color .2s,transform .2s}
+.btn{flex-shrink:0;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 1.6rem;border-radius:999px;font:500 .95rem Jost,sans-serif;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:background .2s,color .2s,transform .2s}
 .btn:hover{transform:translateY(-2px)}
 .btn.gold{background:var(--gold);color:#16120a}
 .btn.gold:hover{background:var(--gold2)}
@@ -45,6 +45,9 @@ h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:.8rem}
 
 /* Héroe */
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:clamp(1.5rem,4vw,4rem);padding:clamp(2rem,5vw,4.5rem) max(5vw,16px);max-width:1400px;margin:auto}
+.lockup{display:flex;align-items:center;gap:1rem;margin-bottom:2rem}
+.lockup img:first-child{width:64px;height:auto}
+.lockup img:last-child{width:170px;height:auto}
 .hero h1{font-size:clamp(2.6rem,5.6vw,4.6rem);margin-bottom:1.2rem}
 .hero h1 em{color:var(--gold);font-weight:500}
 .lead{color:var(--muted);font-size:1.1rem;max-width:34rem;margin-bottom:2rem}
@@ -60,7 +63,7 @@ h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:.8rem}
 
 .ticker{overflow:hidden;border-block:1px solid var(--line);padding:.9rem 0;background:var(--panel)}
 .ticker div{display:flex;gap:1.8rem;width:max-content;animation:marquee 40s linear infinite;font-family:"Cormorant Garamond",serif;font-size:1.25rem;font-style:italic;color:var(--muted);white-space:nowrap}
-.ticker i{color:var(--gold);font-style:normal;font-size:.7rem;align-self:center}
+.ticker i{width:18px;height:18px;align-self:center;background:url(img/mask-gold.png) center/contain no-repeat}
 @keyframes marquee{to{transform:translateX(-50%)}}
 
 .band{padding:clamp(3rem,7vw,6rem) max(5vw,16px);max-width:1400px;margin:auto}
@@ -90,12 +93,15 @@ h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:.8rem}
 /* Destacada */
 .feature{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;background:var(--panel);border-block:1px solid var(--line)}
 .feature img{width:100%;height:100%;max-height:720px;object-fit:cover}
-.feature-text{padding:clamp(2rem,5vw,4.5rem)}
+.feature-text{padding:clamp(2rem,5vw,4.5rem);position:relative;overflow:hidden}
+.feature-text>*{position:relative}
+.feature-text .watermark{position:absolute;right:-60px;bottom:-60px;width:320px;opacity:.05;pointer-events:none}
 .feature-text p:not(.kicker){color:var(--muted);margin-bottom:1rem;max-width:36rem}
 .feature-text .btn{margin-top:.8rem}
 
 /* Oficio */
 .oficio{text-align:center}
+.oficio .emblem{width:48px;height:auto;margin:0 auto 1rem}
 .oficio ol{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:2.4rem;text-align:left}
 .oficio li{background:var(--bg);padding:2rem 1.6rem}
 .oficio span{font-family:"Cormorant Garamond",serif;font-size:1.4rem;color:var(--gold)}
@@ -142,11 +148,11 @@ h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:.8rem}
 .drawer-head h3{font-size:1.6rem}
 .drawer-head .close{position:static}
 .drawer-items{flex:1;overflow:auto;padding:1rem 1.4rem;display:flex;flex-direction:column;gap:1rem}
-.line{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:.9rem;align-items:center}
-.line img{width:72px;height:90px;object-fit:cover;border-radius:var(--radius)}
-.line b{font-weight:500}
-.line small{color:var(--muted);display:block}
-.line .rm{border:0;background:none;color:var(--gold2);cursor:pointer;font:inherit;font-size:.85rem;min-height:44px}
+.cline{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:.9rem;align-items:center}
+.cline img{width:72px;height:90px;object-fit:cover;border-radius:var(--radius)}
+.cline b{font-weight:500}
+.cline small{color:var(--muted);display:block}
+.cline .rm{border:0;background:none;color:var(--gold2);cursor:pointer;font:inherit;font-size:.85rem;min-height:44px}
 .empty{text-align:center;color:var(--muted);margin-top:3rem}
 .drawer-foot{padding:1.2rem 1.4rem;border-top:1px solid var(--line)}
 .total{display:flex;justify-content:space-between;font-size:1.1rem;margin-bottom:.3rem}
